@@ -1,0 +1,203 @@
+/* --- VARIABLES GLOBALES Y RESETEO --- */
+:root {
+    --primary-color: #1e293b;    /* Azul pizarra oscuro (Panel industrial) */
+    --secondary-color: #0f172a;  /* Fondo de encabezado */
+    --accent-color: #3b82f6;     /* Azul brillante para acciones principales */
+    --danger-color: #ef4444;     /* Rojo para eliminaciones y alertas */
+    --success-color: #22c55e;    /* Verde para confirmaciones de stock */
+    --background-color: #f8fafc; /* Fondo general de la página */
+    --surface-color: #ffffff;    /* Fondo de tarjetas y tablas */
+    --text-color: #334155;       /* Color de texto principal */
+    --border-color: #cbd5e1;     /* Gris para líneas divisorias */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- ENCABEZADO (HEADER) --- */
+header {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    padding: 20px 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* --- CONTENEDOR PRINCIPAL (DOS COLUMNAS) --- */
+.main-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr; /* Relación de tamaño de columnas */
+    gap: 30px;
+    flex-grow: 1;
+}
+
+/* --- SECCIONES TARJETA --- */
+section {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e2e8f0;
+}
+
+section h2 {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+/* --- DISEÑO DE TABLAS FORMALES --- */
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: var(--primary-color);
+    font-weight: 600;
+    padding: 12px;
+    border-bottom: 2px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+tr:hover {
+    background-color: #f8fafc; /* Efecto hover elegante al pasar el mouse */
+}
+
+/* --- BOTONES Y ENTRADAS (INPUTS) --- */
+input[type="number"] {
+    width: 65px;
+    padding: 6px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    outline: none;
+    text-align: center;
+}
+
+input[type="number"]:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+button {
+    cursor: pointer;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.btn-add {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.btn-add:hover {
+    background-color: #2563eb;
+}
+
+.btn-delete {
+    background-color: #fee2e2;
+    color: var(--danger-color);
+    padding: 6px 10px;
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-color);
+    color: #ffffff;
+}
+
+/* --- ACUMULADORES Y RESUMEN DE LA ORDEN --- */
+.cart-summary {
+    margin-top: 25px;
+    background-color: #f8fafc;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cart-summary p {
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.total-price {
+    font-size: 1.15rem;
+    color: var(--secondary-color);
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+    margin-top: 5px;
+}
+
+#total-dinero, #total-items {
+    font-weight: bold;
+}
+
+#total-dinero {
+    color: #1e3a8a;
+}
+
+/* --- RESPONSIVIDAD PARA PANTALLAS CHICAS --- */
+@media (max-width: 1024px) {
+    .main-container {
+        grid-template-columns: 1fr; 
+    }
+}
